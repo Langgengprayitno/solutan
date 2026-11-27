@@ -20,6 +20,7 @@ class SolutanSeeder extends Seeder
         // 1. Akun Uji: Admin & Petani
         Pengguna::create([
             'nama' => 'Admin Solutan',
+            'username' => 'admin',
             'no_hp' => '081100000001',
             'kata_sandi' => 'solutan123',
             'peran' => 'admin',
@@ -28,6 +29,7 @@ class SolutanSeeder extends Seeder
 
         Pengguna::create([
             'nama' => 'Slamet Raharjo',
+            'username' => 'slamet',
             'no_hp' => '081234567890',
             'kata_sandi' => 'petani123',
             'peran' => 'petani',
@@ -41,6 +43,7 @@ class SolutanSeeder extends Seeder
         $daftarAhli = [
             [
                 'nama' => 'Mantri Tani Spesialis Padi',
+                'username' => 'mantri_padi',
                 'no_hp' => '081100000101',
                 'spesialisasi' => 'Pengendalian Hama & Penyakit Padi',
                 'bidang_fokus' => 'Wereng Batang, Bercak Daun, Busuk Pelepah',
@@ -48,6 +51,7 @@ class SolutanSeeder extends Seeder
             ],
             [
                 'nama' => 'Ahli Hortikultura Cabai & Bawang',
+                'username' => 'ahli_horti',
                 'no_hp' => '081100000102',
                 'spesialisasi' => 'Perlindungan Tanaman Sayuran',
                 'bidang_fokus' => 'Virus Kuning, Kutu Kebul, Layu Fusarium',
@@ -55,6 +59,7 @@ class SolutanSeeder extends Seeder
             ],
             [
                 'nama' => 'Dokter Tanaman & Kesuburan Tanah',
+                'username' => 'dokter_tanah',
                 'no_hp' => '081100000103',
                 'spesialisasi' => 'Nutrisi Lahan & Dosis Pupuk',
                 'bidang_fokus' => 'Takaran Urea/NPK, Pupuk Organik, Jagung & Palawija',
@@ -65,6 +70,7 @@ class SolutanSeeder extends Seeder
         foreach ($daftarAhli as $ahli) {
             $userAhli = Pengguna::create([
                 'nama' => $ahli['nama'],
+                'username' => $ahli['username'],
                 'no_hp' => $ahli['no_hp'],
                 'kata_sandi' => 'ahli1234',
                 'peran' => 'ahli',

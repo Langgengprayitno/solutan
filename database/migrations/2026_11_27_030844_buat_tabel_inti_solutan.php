@@ -12,7 +12,8 @@ return new class extends Migration
         Schema::create('pengguna', function (Blueprint $table): void {
             $table->id();
             $table->string('nama', 120);
-            $table->string('no_hp', 20)->unique();
+            $table->string('username', 50)->unique();
+            $table->string('no_hp', 20)->nullable();
             $table->string('kata_sandi');
             $table->enum('peran', ['petani', 'ahli', 'admin'])->default('petani')->index();
             $table->string('desa', 100)->nullable();

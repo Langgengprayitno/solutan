@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\CekPeran;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -11,8 +12,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Percayai proxy HTTPS (seperti VS Code Port Forwarding / Cloudflare / Nginx)
         $middleware->trustProxies(at: '*');
+        $middleware->redirectGuestsTo('/masuk');
+        $middleware->alias([
+            'peran' => CekPeran::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
