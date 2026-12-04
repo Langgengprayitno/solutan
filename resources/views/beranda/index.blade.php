@@ -1,4 +1,4 @@
-@extends('layouts.solutan')
+﻿@extends('layouts.solutan')
 
 @section('judul', 'Solutan: Sahabat Petani Indonesia')
 

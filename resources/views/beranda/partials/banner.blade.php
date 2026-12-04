@@ -1,4 +1,4 @@
-@php
+﻿@php
     $slidesData = $pengumuman->map(fn($p) => [
         'label' => $p->label_promo,
         'judul' => $p->judul,

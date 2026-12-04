@@ -1,48 +1,64 @@
-<section class="act act-surface" id="mantri">
-    <div class="wrap">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px;" class="reveal-item">
+﻿@php
+    $daftarMantri = $daftarAhli ?? $ahliAktif ?? $mantriTani ?? collect();
+@endphp
+
+<section id="mantri-tani" class="bg-emerald-950 text-white py-12 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
-                <h2 class="act-title">Mantri Tani dan ahli pertanian aktif hari ini</h2>
-                <p class="act-sub">Pilih bidang keahlian sesuai tanaman di lahan Anda. Konsultasi dibalas rata-rata 5 menit.</p>
+                <p class="text-xs font-semibold uppercase tracking-widest text-amber-300">Pendampingan Langsung</p>
+                <h2 class="font-serif text-3xl sm:text-4xl mt-1">Mantri Tani Aktif Hari Ini</h2>
+                <p class="text-emerald-100/80 mt-2 max-w-2xl">
+                    Pilih Mantri Tani sesuai komoditas lahan Anda untuk tanya dosis pupuk, obat hama, atau penanganan darurat.
+                </p>
             </div>
-            <span style="padding:8px 16px;border-radius:999px;background:var(--canvas);border:1px solid var(--line);font-weight:700;font-size:0.9rem;color:var(--up);">
-                ● {{ $jumlahAhliOnline }} Mantri Tani sedang online
-            </span>
+            <a href="{{ route('konsultasi.index') }}"
+               class="inline-flex items-center justify-center min-h-12 px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold text-sm transition shrink-0">
+                Yuk Tanya Sekarang &rarr;
+            </a>
         </div>
 
-        <div class="grid-3 reveal-item">
-            @foreach ($daftarAhli as $ahli)
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            @forelse ($daftarMantri as $ahli)
                 @php
-                    $profil = $ahli->profilAhli;
-                    $tagList = $profil && $profil->bidang_fokus ? explode(',', $profil->bidang_fokus) : [];
+                    $profil = $ahli->profilAhli ?? null;
+                    $online = (bool) ($profil->sedang_online ?? true);
                 @endphp
-                <article class="sol-card-canvas">
-                    <div style="display:flex;align-items:center;gap:12px;">
-                        <div style="width:50px;height:50px;border-radius:14px;background:var(--forest);color:#f3e4bc;display:grid;place-items:center;font-family:var(--font-display);font-weight:800;flex-shrink:0;">
-                            {{ strtoupper(substr($ahli->nama, 0, 2)) }}
+                <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-semibold {{ $online ? 'text-emerald-300' : 'text-stone-300' }}">
+                                <span class="w-2 h-2 rounded-full {{ $online ? 'bg-emerald-400' : 'bg-stone-400' }}"></span>
+                                {{ $online ? 'Online Sekarang' : 'Siap Membalas' }}
+                            </span>
+                            <span class="text-xs text-amber-200">
+                                &plusmn; {{ $profil->rata_rata_balas_menit ?? 5 }} menit
+                            </span>
                         </div>
-                        <div>
-                            <h3 class="font-display" style="margin:0;font-size:1.15rem;line-height:1.2;">{{ $ahli->nama }}</h3>
-                            <span style="font-size:0.84rem;color:var(--ink-soft);font-weight:600;">{{ $profil->spesialisasi ?? 'Ahli Pertanian' }}</span>
-                        </div>
+
+                        <h3 class="font-serif text-xl text-white">{{ $ahli->nama }}</h3>
+                        <p class="text-xs font-semibold text-amber-300 mt-1">
+                            {{ $profil->spesialisasi ?? 'Ahli Pertanian Lapangan' }}
+                        </p>
+                        @if (! empty($profil->deskripsi))
+                            <p class="text-sm text-emerald-100/80 mt-3 leading-relaxed">
+                                {{ $profil->deskripsi }}
+                            </p>
+                        @endif
                     </div>
 
-                    @if (count($tagList) > 0)
-                        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                            @foreach ($tagList as $tag)
-                                <span style="font-size:0.78rem;font-weight:700;padding:4px 9px;border-radius:8px;background:var(--surface);border:1px solid var(--line);">{{ trim($tag) }}</span>
-                            @endforeach
-                        </div>
-                    @endif
-
-                    <p style="margin:0;font-size:0.93rem;color:var(--ink-soft);flex:1;">{{ $profil->deskripsi ?? '' }}</p>
-
-                    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--line);">
-                        <span class="font-mono-num" style="font-size:0.82rem;font-weight:700;color:var(--brand);">Balas ± {{ $profil->rata_rata_balas_menit ?? 5 }} menit</span>
-                        <a class="btn-sol btn-sol-primary btn-sol-sm" href="{{ $penggunaAktif ? '#deteksi' : route('masuk') }}">Yuk Tanya Sekarang</a>
+                    <div class="mt-5 pt-4 border-t border-white/10">
+                        <a href="{{ route('konsultasi.index', ['ahli_id' => $ahli->id]) }}"
+                           class="inline-flex items-center justify-center w-full min-h-11 rounded-xl bg-white hover:bg-amber-300 text-emerald-950 font-semibold text-sm px-4 py-2.5 transition">
+                            Tanya {{ $ahli->nama }}
+                        </a>
                     </div>
-                </article>
-            @endforeach
+                </div>
+            @empty
+                <div class="col-span-full bg-white/10 rounded-2xl p-6 text-center text-emerald-100 text-sm">
+                    Mantri Tani sedang bersiap. Anda tetap dapat mengirim pertanyaan melalui halaman <a href="{{ route('konsultasi.index') }}" class="underline font-semibold text-amber-300">Tanya Ahli</a>.
+                </div>
+            @endforelse
         </div>
     </div>
 </section>

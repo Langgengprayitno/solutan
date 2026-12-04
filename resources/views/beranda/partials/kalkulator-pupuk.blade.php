@@ -1,4 +1,4 @@
-@php
+﻿@php
     $dataPupuk = $panduanPupuk->keyBy('kode_tanaman')->map(fn($p) => [
         'nama' => $p->jenis_tanaman,
         'organik' => $p->dosis_organik_kg_ha,

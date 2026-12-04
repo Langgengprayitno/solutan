@@ -1,4 +1,4 @@
-@extends('layouts.auth')
+﻿@extends('layouts.auth')
 
 @section('judul', 'Profil & Alamat Pengiriman - Solutan')
 

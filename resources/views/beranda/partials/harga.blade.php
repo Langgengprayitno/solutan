@@ -1,4 +1,4 @@
-@php
+﻿@php
     $dataHarga = $daftarKomoditas->map(fn($k) => [
         'kode' => $k->kode,
         'nama' => $k->nama,

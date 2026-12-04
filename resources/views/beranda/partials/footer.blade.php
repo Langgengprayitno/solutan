@@ -1,4 +1,4 @@
-<footer class="site-footer">
+﻿<footer class="site-footer">
     <div class="wrap">
         <div class="footer-columns">
             <div>
